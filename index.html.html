@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b45"><title>Nos Courses Lidl</title>
+<style>
+:root{--g:#176b45;--g2:#e8f4ec;--bg:#f4f6f3;--ink:#202820;--muted:#667166;--line:#e1e7e0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--g);color:white;padding:22px 18px 18px}header h1{margin:0;font-size:25px}header p{margin:5px 0 0;opacity:.9;font-size:14px}
+main{max-width:850px;margin:auto;padding:14px 14px 80px}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:10px 13px;white-space:nowrap;font-weight:650}.tabs button.active{background:var(--g);color:white;border-color:var(--g)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px;box-shadow:0 2px 8px #18331a08}
+h2{font-size:20px;margin:4px 0 12px}h3{font-size:16px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button,.btn{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;background:var(--g);color:white;font-weight:650;font-size:14px}
+button.secondary{background:var(--g2);color:var(--g);border:1px solid #cfe2d4}button.light{background:#f1f3f0;color:var(--ink)}button.danger{background:#fff0ee;color:#a52e20}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.meal{display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.meal:last-child{border:0}.emoji{font-size:29px;background:var(--g2);width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+.meal strong{display:block}.meal small{color:var(--muted)}.meal select{margin-top:5px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:650;margin:8px 0 5px}.field{margin:9px 0}.budget-number{font-size:29px;font-weight:800;color:var(--g)}
+.progress{height:9px;background:#e8eee8;border-radius:99px;overflow:hidden}.progress span{height:100%;display:block;background:var(--g);width:0}
+.item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #edf0ec}.item input{width:20px;height:20px;accent-color:var(--g);margin-top:2px}.item label{flex:1;margin:0;font-size:15px;font-weight:400}.item.done label{text-decoration:line-through;color:#899189}
+.category{font-weight:750;margin:16px 0 4px;color:var(--g)}.recipe{padding:12px 0;border-bottom:1px solid var(--line)}.recipe summary{font-weight:700;cursor:pointer}.recipe ul{padding-left:22px}
+.hidden{display:none!important}.notice{background:#fff8df;border:1px solid #f1df9b;border-radius:12px;padding:11px;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:6px;background:#f4f7f3;padding:8px 10px;border-radius:20px;font-size:13px}.chip input{width:auto}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(min-width:650px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0}}
+</style></head>
+<body>
+<header><h1>🛒 Nos Courses Lidl</h1><p id="subtitle">Tes menus de la semaine, tes recettes et ta liste de courses</p></header>
+<main>
+<nav class="tabs">
+<button class="active" data-tab="menu">🍽️ Menu</button><button data-tab="composer">✨ Composer</button><button data-tab="courses">🛒 Courses</button><button data-tab="recettes">📖 Recettes</button><button data-tab="options">⚙️ Partager</button>
+</nav>
+<section id="menu" class="panel">
+<div class="card"><div class="row"><div><h2>Notre semaine</h2><div class="muted" id="menuInfo">7 dîners · menus personnalisables</div></div><span>👨‍👩‍👧</span></div><div id="mealList"></div>
+<div class="actions"><button class="secondary" onclick="showTab('composer')">Modifier mes menus</button><button id="generateQuick">🎲 Générer une semaine</button></div></div>
+<div class="card"><h3>Budget de la semaine</h3><div class="budget-number" id="budgetTotal">—</div><div class="muted">Estimation indicative, les prix sont à vérifier en magasin.</div><div class="progress" style="margin:12px 0 6px"><span id="budgetBar"></span></div><div class="row muted"><span id="budgetLabel">Budget cible</span><span id="budgetLeft"></span></div></div>
+<div class="notice">Préférences appliquées : pas de chou, de haricots rouges ni de haricots blancs. Tu peux modifier les préférences dans « Composer ».</div>
+</section>
+<section id="composer" class="panel hidden">
+<div class="card"><h2>✨ Compose ta semaine</h2><div class="grid">
+<div><label for="people">Nombre de personnes</label><input id="people" type="number" min="1" max="30" value="3"></div>
+<div><label for="targetBudget">Budget hebdomadaire (€)</label><input id="targetBudget" type="number" min="1" value="100"></div></div>
+<p class="muted">Les quantités des recettes sont recalculées selon le nombre de personnes.</p>
+<h3>Quels repas aimerais-tu ?</h3><div class="chips" id="categoryChoices">
+<label class="chip"><input type="checkbox" value="Poulet" checked> Poulet</label><label class="chip"><input type="checkbox" value="Viande" checked> Viande</label><label class="chip"><input type="checkbox" value="Pâtes" checked> Pâtes</label><label class="chip"><input type="checkbox" value="Poisson"> Poisson</label><label class="chip"><input type="checkbox" value="Végétarien" checked> Végétarien</label><label class="chip"><input type="checkbox" value="Rapide" checked> Rapide</label>
+</div>
+<div class="field"><label for="excluded">Ingrédients à éviter (séparés par des virgules)</label><input id="excluded" type="text" value="chou, choux, haricots rouges, haricots blancs"></div>
+<div class="actions"><button id="generate">🎲 Générer automatiquement</button><button class="secondary" id="saveSettings">Enregistrer mes préférences</button></div>
+</div>
+<div class="card"><h3>Choisir les plats soi-même</h3><p class="muted">Tu peux sélectionner un repas différent pour chaque jour.</p><div id="dayChoices"></div><div class="actions"><button id="applyChoices">Appliquer les choix</button></div></div>
+<div class="card"><h3>➕ Ajouter ma propre recette</h3>
+<div class="field"><label for="customName">Nom du plat</label><input id="customName" type="text" placeholder="Ex. Gratin de pâtes"></div>
+<div class="field"><label for="customEmoji">Emoji (facultatif)</label><input id="customEmoji" type="text" placeholder="🍲"></div>
+<div class="field"><label for="customIngredients">Ingrédients et quantités (une ligne par ingrédient)</label><textarea id="customIngredients" rows="4" placeholder="300 g de pâtes&#10;200 g de jambon&#10;20 cl de crème"></textarea></div>
+<div class="actions"><button id="addCustom">Ajouter la recette</button></div><p class="muted">Les ingrédients ajoutés seront intégrés à la liste de courses. Les quantités personnalisées sont à saisir pour le nombre de personnes indiqué.</p>
+</div>
+</section>
+<section id="courses" class="panel hidden"><div class="card">
+<div class="row"><div><h2>Liste de courses</h2><div class="muted">Coche les produits au fur et à mesure.</div></div><button class="secondary" id="resetChecks">Tout décocher</button></div>
+<div class="progress" style="margin:12px 0 6px"><span id="checkBar"></span></div><div class="muted" id="checkCount"></div><div id="shoppingList"></div>
+<div class="actions"><button id="shareList">Partager la liste</button><button class="secondary" id="copyList">Copier le texte</button></div></div></section>
+<section id="recettes" class="panel hidden"><div class="card"><h2>Mes recettes de la semaine</h2><div class="muted" id="recipePeople"></div><div id="recipeList"></div></div></section>
+<section id="options" class="panel hidden">
+<div class="card"><h2>Partager avec la famille</h2><p>Envoie le menu et la liste de courses par WhatsApp, SMS ou une autre application.</p><div class="actions"><button id="shareAll">Partager menu + courses</button><button class="secondary" id="copyAll">Copier menu + courses</button></div>
+<div class="notice" style="margin-top:12px">Pour l'instant, chaque téléphone enregistre ses propres coches et modifications. Le partage envoie une copie. La synchronisation familiale en direct sera ajoutée dans une prochaine étape avec un espace commun sécurisé.</div></div>
+<div class="card"><h3>Préférences enregistrées</h3><p class="muted">Nombre de personnes, budget, exclusions et menus sont conservés sur cet appareil.</p><button class="danger" id="resetApp">Réinitialiser l'application</button></div>
+<div class="card"><h3>Installer sur le téléphone</h3><p>Ouvre le site dans le navigateur, puis utilise son menu pour choisir « Ajouter à l'écran d'accueil » ou « Installer », si l'option est proposée.</p></div>
+</section>
+<footer>Nos Courses Lidl · Les données restent sur cet appareil.</footer>
+</main>
+<script>
+const days=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+const base=[
+{id:"chicken",name:"Poulet crème champignons et riz",emoji:"🍗",cats:["Poulet","Rapide"],ingredients:[["Filets de poulet",450,"g"],["Riz",250,"g"],["Champignons",250,"g"],["Crème fraîche",20,"cl"],["Oignon",1,"pièce"]],steps:"Cuire le riz. Faire dorer le poulet et l'oignon, ajouter les champignons puis la crème. Laisser mijoter."},
+{id:"courgette",name:"Beignets de courgettes maison",emoji:"🥒",cats:["Végétarien"],ingredients:[["Courgettes",600,"g"],["Œufs",2,"pièce"],["Farine",100,"g"],["Fromage râpé",50,"g"],["Ail",1,"gousse"]],steps:"Râper et essorer les courgettes. Mélanger avec les œufs, la farine, le fromage et l'ail. Former des beignets et les dorer à la poêle."},
+{id:"quiche",name:"Quiche lorraine et salade",emoji:"🥧",cats:["Viande","Rapide"],ingredients:[["Pâte brisée",1,"pièce"],["Lardons",150,"g"],["Œufs",3,"pièce"],["Crème fraîche",20,"cl"],["Fromage râpé",100,"g"],["Salade verte",1,"pièce"]],steps:"Faire revenir les lardons. Mélanger œufs et crème, ajouter lardons et fromage. Verser sur la pâte et cuire 30 à 35 min à 180 °C."},
+{id:"lasagne",name:"Lasagnes bolognaise",emoji:"🍝",cats:["Viande","Pâtes"],ingredients:[["Viande hachée",400,"g"],["Feuilles de lasagnes",9,"pièce"],["Tomates concassées",1,"boîte"],["Oignon",1,"pièce"],["Lait",50,"cl"],["Beurre",40,"g"],["Farine",40,"g"],["Fromage râpé",80,"g"]],steps:"Faire revenir oignon et viande, ajouter tomate et mijoter. Préparer une béchamel avec beurre, farine et lait. Monter les couches et cuire selon le paquet."},
+{id:"pizza",name:"Pizza jambon, champignons et mozzarella",emoji:"🍕",cats:["Viande","Pâtes"],ingredients:[["Pâte à pizza",1,"pièce"],["Sauce tomate",200,"g"],["Jambon blanc",150,"g"],["Champignons",200,"g"],["Mozzarella",2,"boule"]],steps:"Étaler la sauce sur la pâte. Ajouter jambon, champignons et mozzarella. Cuire selon les indications de la pâte."},
+{id:"breaded",name:"Poulet pané et pommes de terre sautées",emoji:"🍗",cats:["Poulet"],ingredients:[["Escalopes de poulet",450,"g"],["Chapelure",80,"g"],["Œufs",1,"pièce"],["Farine",40,"g"],["Pommes de terre",700,"g"]],steps:"Faire dorer les pommes de terre à la poêle. Paner le poulet avec farine, œuf puis chapelure. Cuire complètement."},
+{id:"omelette",name:"Omelette campagnarde et salade",emoji:"🍳",cats:["Végétarien","Rapide"],ingredients:[["Œufs",6,"pièce"],["Pommes de terre",500,"g"],["Fromage râpé",100,"g"],["Salade verte",1,"pièce"]],steps:"Faire cuire les pommes de terre en morceaux. Battre les œufs avec le fromage, verser dessus et cuire doucement."},
+{id:"pasta",name:"Pâtes à la sauce tomate",emoji:"🍝",cats:["Pâtes","Végétarien","Rapide"],ingredients:[["Pâtes",300,"g"],["Sauce tomate",250,"g"],["Oignon",1,"pièce"],["Fromage râpé",50,"g"]],steps:"Cuire les pâtes. Faire chauffer la sauce avec l'oignon revenu, mélanger et ajouter le fromage."},
+{id:"tacos",name:"Wraps de poulet",emoji:"🌯",cats:["Poulet","Rapide"],ingredients:[["Poulet",400,"g"],["Tortillas",4,"pièce"],["Salade verte",1,"pièce"],["Tomates",2,"pièce"],["Yaourt nature",1,"pot"]],steps:"Cuire le poulet en morceaux. Garnir les tortillas avec salade, tomate, poulet et yaourt assaisonné."},
+{id:"hachis",name:"Hachis parmentier",emoji:"🥔",cats:["Viande"],ingredients:[["Viande hachée",400,"g"],["Pommes de terre",800,"g"],["Lait",20,"cl"],["Beurre",30,"g"],["Oignon",1,"pièce"]],steps:"Préparer une purée. Faire revenir viande et oignon. Mettre dans un plat, couvrir de purée et faire gratiner."},
+{id:"gratin",name:"Gratin de pommes de terre",emoji:"🧀",cats:["Végétarien"],ingredients:[["Pommes de terre",900,"g"],["Crème fraîche",30,"cl"],["Lait",20,"cl"],["Fromage râpé",100,"g"],["Ail",1,"gousse"]],steps:"Couper les pommes de terre en fines rondelles. Disposer dans un plat avec crème, lait et ail. Ajouter le fromage et cuire jusqu'à tendreté."},
+{id:"fish",name:"Poisson au four et riz",emoji:"🐟",cats:["Poisson","Rapide"],ingredients:[["Filets de poisson",450,"g"],["Riz",250,"g"],["Citron",1,"pièce"],["Crème fraîche",10,"cl"]],steps:"Cuire le riz. Mettre le poisson dans un plat avec citron et crème. Cuire au four jusqu'à ce qu'il soit bien cuit."},
+{id:"lentils",name:"Lentilles et carottes",emoji:"🥕",cats:["Végétarien"],ingredients:[["Lentilles",250,"g"],["Carottes",3,"pièce"],["Oignon",1,"pièce"],["Bouillon",1,"cube"]],steps:"Faire revenir l'oignon et les carottes. Ajouter les lentilles, le bouillon et de l'eau. Laisser cuire jusqu'à tendreté."},
+{id:"croque",name:"Croque-monsieur et salade",emoji:"🥪",cats:["Viande","Rapide"],ingredients:[["Pain de mie",8,"tranche"],["Jambon blanc",4,"tranche"],["Fromage râpé",120,"g"],["Salade verte",1,"pièce"]],steps:"Garnir le pain avec jambon et fromage. Faire dorer à la poêle ou au four. Servir avec salade."},
+{id:"couscous",name:"Semoule aux légumes et poulet",emoji:"🥘",cats:["Poulet"],ingredients:[["Poulet",400,"g"],["Semoule",250,"g"],["Carottes",2,"pièce"],["Courgettes",2,"pièce"],["Pois chiches",1,"boîte"]],steps:"Faire cuire le poulet et les légumes en morceaux dans une casserole avec épices et eau. Préparer la semoule et servir ensemble."},
+{id:"tomatoegg",name:"Œufs à la tomate et pommes de terre",emoji:"🍅",cats:["Végétarien","Rapide"],ingredients:[["Œufs",5,"pièce"],["Tomates concassées",1,"boîte"],["Pommes de terre",500,"g"],["Oignon",1,"pièce"]],steps:"Faire revenir l'oignon, ajouter les tomates et laisser réduire. Casser les œufs dans la sauce et cuire. Servir avec pommes de terre."}
+];
+const key="nosCoursesLidlV2";
+let state={};try{state=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+let people=Number(state.people)||3,budget=Number(state.budget)||100,excluded=state.excluded||"chou, choux, haricots rouges, haricots blancs";
+let custom=state.custom||[],selected=state.selected||["chicken","courgette","quiche","lasagne","pizza","breaded","omelette"],checked=new Set(state.checked||[]);
+function catalog(){return [...base,...custom]}
+function persist(){localStorage.setItem(key,JSON.stringify({people,budget,excluded,custom,selected,checked:[...checked]}))}
+function showTab(id){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("hidden",p.id!==id));if(id==="composer")renderDayChoices()}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function fmtQty(q,u){if(u==="portion")return "";let n=q*people/3;if(u==="g"&&n>=1000)return (n/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" kg";if(u==="cl"&&n>=100)return (n/100).toLocaleString("fr-FR",{maximumFractionDigits:2})+" L";return (Math.round(n*10)/10).toLocaleString("fr-FR")+(u==="pièce"||u==="gousse"||u==="boîte"||u==="boule"||u==="pot"||u==="cube"||u==="tranche"?" "+u+(n>1.01&&u==="pièce"?"s":""):" "+u)}
+function getMeal(id){return catalog().find(x=>x.id===id)||base[0]}
+function renderMeals(){document.getElementById("mealList").innerHTML=days.map((d,i)=>{let m=getMeal(selected[i]);return `<div class="meal"><div class="emoji">${m.emoji||"🍽️"}</div><div><strong>${d}</strong>${m.name}<small> · ${m.cats?.join(", ")||"Personnalisé"}</small></div></div>`}).join("");document.getElementById("menuInfo").textContent=`7 dîners · ${people} personne(s) · menus modifiables`}
+function renderDayChoices(){document.getElementById("people").value=people;document.getElementById("targetBudget").value=budget;document.getElementById("excluded").value=excluded;let opts=catalog().map(m=>`<option value="${m.id}">${m.emoji||"🍽️"} ${m.name}</option>`).join("");document.getElementById("dayChoices").innerHTML=days.map((d,i)=>`<div class="field"><label>${d}</label><select data-day="${i}">${opts}</select></div>`).join("");document.querySelectorAll("#dayChoices select").forEach((s,i)=>s.value=selected[i])}
+function saveComposerSettings(){people=Math.max(1,Math.min(30,Number(document.getElementById("people").value)||3));budget=Math.max(1,Number(document.getElementById("targetBudget").value)||100);excluded=document.getElementById("excluded").value;persist()}
+function generate(){saveComposerSettings();let cats=[...document.querySelectorAll("#categoryChoices input:checked")].map(x=>x.value);let blocked=excluded.toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);let pool=catalog().filter(m=>(!cats.length||m.cats?.some(c=>cats.includes(c)))&&!blocked.some(b=>(m.name+" "+(m.ingredients||[]).map(x=>x[0]).join(" ")).toLowerCase().includes(b)));if(pool.length<1){alert("Aucun repas ne correspond à ces préférences. Essaie d'autres catégories ou exclusions.");return}let bag=[...pool];selected=days.map(()=>{if(!bag.length)bag=[...pool];let i=Math.floor(Math.random()*bag.length);return bag.splice(i,1)[0].id});checked.clear();persist();renderAll();showTab("menu")}
+function ingredientRows(){let map=new Map();selected.forEach(id=>{let m=getMeal(id);(m.ingredients||[]).forEach(([name,qty,unit])=>{let k=name.toLowerCase();if(!map.has(k))map.set(k,{name,qty:0,unit});let x=map.get(k);if(x.unit===unit)x.qty+=qty*people/3;})});return [...map.values()].sort((a,b)=>a.name.localeCompare(b.name,"fr"))}
+function renderShopping(){let rows=ingredientRows();document.getElementById("shoppingList").innerHTML=rows.length?rows.map((x,i)=>{let id=x.name.toLowerCase(),done=checked.has(id);let q=x.qty;if(x.unit==="g"&&q>=1000){q=(q/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" kg"}else if(x.unit==="cl"&&q>=100){q=(q/100).toLocaleString("fr-FR",{maximumFractionDigits:2})+" L"}else q=x.unit==="portion"?"":(Math.round(q*10)/10).toLocaleString("fr-FR")+" "+x.unit;return `<div class="item ${done?"done":""}"><input type="checkbox" id="item${i}" data-id="${id}" ${done?"checked":""}><label for="item${i}">${x.name} ${q?`<span class="muted">— ${q}</span>`:""}</label></div>`}).join(""):"<p class='muted'>Choisis des repas pour créer ta liste.</p>";document.querySelectorAll("#shoppingList input").forEach(el=>el.onchange=e=>{e.target.checked?checked.add(e.target.dataset.id):checked.delete(e.target.dataset.id);persist();renderShopping()});document.getElementById("checkCount").textContent=`${checked.size} article(s) cochés sur ${rows.length}`;document.getElementById("checkBar").style.width=(rows.length?checked.size/rows.length*100:0)+"%"}
+function renderRecipes(){document.getElementById("recipePeople").textContent=`Quantités adaptées pour ${people} personne(s).`;document.getElementById("recipeList").innerHTML=days.map((d,i)=>{let m=getMeal(selected[i]);let ing=(m.ingredients||[]).map(([n,q,u])=>`<li>${n} : ${fmtQty(q,u)}</li>`).join("");return `<details class="recipe"><summary>${d} · ${m.emoji||"🍽️"} ${m.name}</summary><p><strong>Ingrédients :</strong></p><ul>${ing||"<li>Ingrédients personnalisés à compléter</li>"}</ul><p><strong>Préparation :</strong> ${m.steps||"Préparation selon votre recette."}</p></details>`}).join("")}
+function updateBudget(){let rows=ingredientRows();let est=rows.reduce((s,x)=>s+Math.max(0,x.qty/1000)*2.5,0);document.getElementById("budgetTotal").textContent="Estimation à compléter";document.getElementById("budgetBar").style.width="0%";document.getElementById("budgetLabel").textContent=`Budget cible : ${budget.toLocaleString("fr-FR")} €`;document.getElementById("budgetLeft").textContent="Prix non calculés dans cette version";}
+function renderAll(){renderMeals();renderShopping();renderRecipes();updateBudget();document.getElementById("subtitle").textContent=`Menu de la semaine · ${people} personne(s) · budget cible ${budget} €`}
+function shareText(){return "🍽️ MENU DE LA SEMAINE · "+people+" personne(s)\n"+days.map((d,i)=>d+" : "+getMeal(selected[i]).name).join("\n")+"\n\n🛒 COURSES\n"+ingredientRows().map(x=>x.name+" – "+fmtQty(x.qty*3/people,x.unit)).join("\n")+"\n\nBudget cible : "+budget+" €"}
+async function share(t){if(navigator.share){try{await navigator.share({title:"Nos Courses Lidl",text:t});return}catch(e){if(e.name==="AbortError")return}}copy(t)}
+async function copy(t){try{await navigator.clipboard.writeText(t);alert("Texte copié. Tu peux le coller dans WhatsApp ou Messages.")}catch(e){prompt("Copie ce texte :",t)}}
+document.getElementById("generate").onclick=generate;document.getElementById("generateQuick").onclick=generate;
+document.getElementById("saveSettings").onclick=()=>{saveComposerSettings();renderAll();alert("Préférences enregistrées.")};
+document.getElementById("applyChoices").onclick=()=>{saveComposerSettings();selected=[...document.querySelectorAll("#dayChoices select")].map(s=>s.value);checked.clear();persist();renderAll();showTab("menu")};
+document.getElementById("addCustom").onclick=()=>{let name=document.getElementById("customName").value.trim(),lines=document.getElementById("customIngredients").value.split("\n").map(x=>x.trim()).filter(Boolean);if(!name){alert("Indique le nom du plat.");return}if(!lines.length){alert("Ajoute au moins un ingrédient.");return}let ingredients=lines.map(line=>[line,1,"portion"]);let id="custom"+Date.now();custom.push({id,name,emoji:document.getElementById("customEmoji").value.trim()||"🍲",cats:["Personnalisé"],ingredients,steps:"Prépare les ingrédients selon tes habitudes."});persist();document.getElementById("customName").value="";document.getElementById("customEmoji").value="";document.getElementById("customIngredients").value="";renderDayChoices();alert("Recette ajoutée ! Tu peux maintenant la choisir pour un jour.");};
+document.getElementById("resetChecks").onclick=()=>{checked.clear();persist();renderShopping()};
+document.getElementById("shareList").onclick=()=>share("🛒 LISTE DE COURSES\n"+ingredientRows().map(x=>x.name+" – "+fmtQty(x.qty*3/people,x.unit)).join("\n"));
+document.getElementById("copyList").onclick=()=>copy("🛒 LISTE DE COURSES\n"+ingredientRows().map(x=>x.name+" – "+fmtQty(x.qty*3/people,x.unit)).join("\n"));
+document.getElementById("shareAll").onclick=()=>share(shareText());document.getElementById("copyAll").onclick=()=>copy(shareText());
+document.getElementById("resetApp").onclick=()=>{if(confirm("Effacer les menus et préférences enregistrés sur cet appareil ?")){localStorage.removeItem(key);location.reload()}};
+renderDayChoices();renderAll();
+</script></body></html>
